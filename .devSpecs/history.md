@@ -21,6 +21,21 @@
 
 ---
 
+## 2026-12-09 — DOC-5 — README na raiz com origem, experimento e prints
+
+- **Tipo:** docs
+- **O que mudou:**
+  - criado `README.md` na raiz (capa do GitHub) com badges, aviso de clone, link e commit de origem (`cc2bbbd`), objetivo do experimento acadêmico e o modelo avaliado `qwen3.5-4b`;
+  - reaproveitados os 4 prints de `docs/m6/` em duas tabelas (temas claro e escuro);
+  - `CONTEXT.md` da raiz lista o `README.md` na governança e na árvore.
+- **Por quê:** apresentar o repositório na capa do GitHub e deixar explícita a natureza de clone/experimento, com a origem rastreável.
+- **Arquivos principais:** `README.md`, `CONTEXT.md`, `.devSpecs/history.md`.
+- **Validação:** caminhos das imagens conferidos (`docs/m6/*.jpeg`); badges do shields.io montados com escape correto; Markdown revisado.
+- **Problemas e solução:** prints mantidos os do M6 porque ainda não houve alteração visual; serão atualizados quando a interface mudar.
+- **Commit:** `docs: adiciona README com origem e objetivo do experimento`
+
+---
+
 ## 2026-12-09 — GOV-2 — Commit e push com autorizações separadas
 
 - **Tipo:** docs

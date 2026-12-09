@@ -8,6 +8,7 @@ App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo �
 
 | Arquivo | Papel |
 | --- | --- |
+| `README.md` | Capa do repositório: origem do clone, experimento acadêmico com modelo local e prints |
 | `AGENTS.md` | Regras obrigatórias: plano antes de mudar, contexto, tarefas, handoff, commit por fase |
 | `PLANO.md` | Produto, escopo, modelo de dados, rotas e fases |
 | `TAREFAS.md` | Índice de fases, descrição e status |
@@ -22,7 +23,7 @@ App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo �
 
 ```
 /
-├── AGENTS.md · PLANO.md · TAREFAS.md · HANDOFF.md · CONTEXT.md
+├── README.md · AGENTS.md · PLANO.md · TAREFAS.md · HANDOFF.md · CONTEXT.md
 ├── .devSpecs/            # planejamento vivo: status, histórico e tarefas
 │   ├── CONTEXT.md        # mapa da pasta de planejamento
 │   ├── status.md         # tarefa em andamento + progresso
