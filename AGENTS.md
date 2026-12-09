@@ -106,6 +106,7 @@ Portas: app em **3002** no host (3000 e 3001 ocupadas), Postgres em **5435** no 
 - **Commit e push nunca são autorizados juntos:** a autorização do commit **não** vale para o push. Mesmo que o usuário peça "commit e push", executar **apenas o commit**.
 - **Push exige segunda confirmação:** depois do commit criado, apresentar `git log -1` e `git status -sb` e aguardar uma **nova autorização explícita**, só para o push.
 - **Modelo nas entregas:** ao propor **qualquer** commit, o agente informa **o modelo que está executando a sessão** (nome exato reportado pelo ambiente) e pergunta se o usuário quer documentá-lo naquela entrega. Mostrar o nome **antes** do commit e registrar apenas depois da autorização, em **dois lugares**: a linha `- **Modelo:** <nome>` no `history.md` e o trailer `Modelo: <nome>` no fim da mensagem do commit. Se o ambiente não informar o modelo, dizer isso explicitamente, sem supor. Quando o modelo mudar em relação ao último registro, anotar a troca no arquivo da tarefa e no `history.md`.
+- **Autorização em caixa de seleção:** pedir as autorizações de **commit** e de **push** numa caixa de perguntas com opções, não apenas em texto livre. Commit: `Autorizar o commit` / `Ajustar antes` / `Não`; push: `Autorizar o push` / `Não`. A caixa do commit pode trazer junto a pergunta do modelo (`Documentar` / `Não documentar`). **Nunca** juntar commit e push na mesma caixa.
 - **Nunca** `force-push` na `main`.
 
 ## 10. Estratégia de arquivos e planejamento

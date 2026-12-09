@@ -22,6 +22,21 @@
 
 ---
 
+## 2026-12-09 — GOV-4 — Autorizações em caixa de seleção
+
+- **Tipo:** docs
+- **O que mudou:**
+  - `AGENTS.md` (§9) passou a exigir que as autorizações de **commit** e de **push** sejam pedidas numa caixa de perguntas com opções, com alternativas objetivas (`Autorizar` / `Ajustar antes` / `Não`);
+  - a caixa do commit pode trazer junto a pergunta do modelo (`Documentar` / `Não documentar`); commit e push nunca compartilham a mesma caixa;
+  - `HANDOFF.md` registra a decisão.
+- **Por quê:** solicitação do usuário em 2026-12-09 para autorizar com um clique.
+- **Arquivos principais:** `AGENTS.md`, `HANDOFF.md`, `.devSpecs/history.md`.
+- **Validação:** regra revisada no texto; nenhum código de aplicação alterado.
+- **Problemas e solução:** a caixa depende da interface gráfica do OpenCode; em terminal puro a autorização volta a ser por texto.
+- **Commit:** `docs: pede autorizações em caixa de seleção (GOV-4)`
+
+---
+
 ## 2026-12-09 — GOV-3 — Modelo documentado por entrega, sob confirmação
 
 - **Tipo:** docs
