@@ -12,6 +12,7 @@ Planejamento vivo do projeto: qual tarefa está em andamento, o detalhe de cada 
 | `status.md` | Única fonte da tarefa em andamento: ID, progresso, subtarefa atual, bloqueios e próximo passo |
 | `history.md` | Registro append-only: tipo, o que mudou, por quê, arquivos, validação, problemas/solução e commit |
 | `tasks/` | Um arquivo por fase/feature (M8–M17), com objetivo, escopo, decisões, subtarefas, critérios, riscos e log |
+| `experimento/` | Protocolo e registro (append-only) das execuções de avaliação de modelos |
 
 ## Regras
 

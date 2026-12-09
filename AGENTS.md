@@ -96,7 +96,7 @@ Portas: app em **3002** no host (3000 e 3001 ocupadas), Postgres em **5435** no 
 
 ## 9. Git
 
-- Branch principal: `main`. No MVP, trabalhar direto nela; features maiores podem usar branch curta.
+- Branch principal: `main`. No MVP, trabalhar direto nela; features maiores podem usar branch curta. Exceção: execuções do experimento usam `run/<modelo>-<tarefa>` a partir da tag `baseline-m14` (ver `.devSpecs/experimento/protocolo.md`).
 - Identidade local do repositório: `Abílio Inácio <181597487+AbilioInacio@users.noreply.github.com>`.
 - Conventional Commits em PT-BR, imperativo: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`.
 - Um commit por entrega validada, sempre **depois** de atualizar `CONTEXT.md`, `TAREFAS.md`, `HANDOFF.md`, o arquivo da tarefa, `.devSpecs/status.md` e `.devSpecs/history.md`, e **somente após autorização explícita do usuário**.

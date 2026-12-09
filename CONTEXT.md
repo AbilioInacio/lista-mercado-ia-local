@@ -18,6 +18,7 @@ App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo �
 | `.devSpecs/status.md` | Tarefa em andamento, progresso, bloqueios e próximo passo |
 | `.devSpecs/history.md` | Histórico append-only de alterações, com problemas e soluções |
 | `.devSpecs/tasks/*.md` | Detalhe de cada tarefa/fase (M8, M9...) |
+| `.devSpecs/experimento/` | Protocolo e registro das execuções de avaliação de modelos locais |
 
 ## Árvore
 
@@ -28,6 +29,7 @@ App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo �
 │   ├── CONTEXT.md        # mapa da pasta de planejamento
 │   ├── status.md         # tarefa em andamento + progresso
 │   ├── history.md        # histórico append-only
+│   ├── experimento/      # protocolo e registro das execuções de modelos locais
 │   └── tasks/            # detalhe de cada fase (M8, M9...) + CONTEXT.md
 ├── docs/                 # decisões, ADRs e registro visual do M6
 ├── docker-compose.yml    # app + Postgres 16 (host: app 3002, db 5435; containers `lista-mercado-ia-local`/`lista-mercado-ia-local-db`)

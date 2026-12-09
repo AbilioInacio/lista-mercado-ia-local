@@ -22,6 +22,22 @@
 
 ---
 
+## 2026-12-09 — INFRA-4 — Protocolo de avaliação de modelos locais
+
+- **Tipo:** docs
+- **O que mudou:**
+  - criados `.devSpecs/experimento/protocolo.md`, `runs.md` e `CONTEXT.md` com baseline, prompt padrão, métricas e registro append-only;
+  - tag anotada `baseline-m14` no commit `1e2bd3c` para fixar o ponto de partida;
+  - `AGENTS.md` (§9) registra a branch `run/<modelo>-<tarefa>` como exceção à regra da `main`;
+  - `CONTEXT.md` (raiz), `.devSpecs/CONTEXT.md`, `TAREFAS.md`, `status.md` e `tasks/CONTEXT.md` atualizados.
+- **Por quê:** dar ao experimento com modelos pequenos locais um método comparável e um ponto de partida imutável antes da M14.
+- **Arquivos principais:** `.devSpecs/experimento/*`, `.devSpecs/tasks/INFRA-4-protocolo-de-avaliacao.md`, `AGENTS.md`, `CONTEXT.md`, `.devSpecs/CONTEXT.md`, `.devSpecs/status.md`, `TAREFAS.md`, `.devSpecs/history.md`.
+- **Validação:** tag apontando `1e2bd3c`; links relativos conferidos; nenhum código de aplicação alterado.
+- **Problemas e solução:** a regra da `main` conflitava com branches de execução; resolvido com exceção explícita no §9.
+- **Commit:** `docs: cria protocolo de avaliação de modelos locais (INFRA-4)`
+
+---
+
 ## 2026-12-09 — GOV-4 — Autorizações em caixa de seleção
 
 - **Tipo:** docs

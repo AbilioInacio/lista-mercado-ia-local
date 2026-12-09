@@ -22,6 +22,7 @@ Guardar **um arquivo por fase/feature** com o planejamento detalhado e o log de 
 | `INFRA-1-nome-dos-containers.md` | `container_name` `lista-mercado`/`lista-mercado-db` e limpeza restrita ao projeto |
 | `INFRA-2-vestigios-do-nome.md` | `name: lista-mercado`, migração do volume por cópia e remoção dos objetos antigos |
 | `INFRA-3-identidade-ia-local.md` | Prefixo `lista-mercado-ia-local`, portas 3002/5435 e banco novo com seed demo |
+| `INFRA-4-protocolo-de-avaliacao.md` | Protocolo de avaliação de modelos locais, tag `baseline-m14` e branch `run/*` |
 
 ## Convenções
 

@@ -14,11 +14,12 @@
 | Progresso | 0/5 |
 | Subtarefa atual | M14-1 — Auditoria formal e inventário |
 | Bloqueios | Nenhum |
-| Próximo passo | Executar a M14-1 e registrar os achados no arquivo da tarefa (a INFRA-3 foi concluída em 2026-12-09) |
+| Próximo passo | Executar a M14-1 na branch `run/<modelo>-m14-1` a partir de `baseline-m14` (protocolo em `.devSpecs/experimento/`) |
 
 ## Checklist rápido
 
 - [x] INFRA-3 — identidade `ia-local`: containers, rede, volume e portas (concluída em 2026-12-09)
+- [x] INFRA-4 — protocolo de avaliação de modelos locais + tag `baseline-m14` (concluída em 2026-12-09)
 - [x] M10-1 — Migration 004 e unidade por compra
 - [x] M10-2 — Modelo, serviço e rotas
 - [x] M10-3 — Views
@@ -61,7 +62,7 @@
 
 ## Observações
 
-- 2026-12-09: **INFRA-3** deu ao clone a identidade `lista-mercado-ia-local` (projeto, containers, imagem, rede e volume) e portas 3002/5435, para rodar em paralelo com o projeto original. Banco novo, vazio, com migrations + seed demo. Concluída; a M14 voltou a ser a tarefa atual.
+- 2026-12-09: **INFRA-4** criou o protocolo de avaliação de modelos locais (`experimento/`) e a tag `baseline-m14`, com branch `run/*` por execução. Concluída; a M14 voltou a ser a tarefa atual.
 - 2026-12-09: redesign e melhorias de UX planejados em **M14–M17**, a partir de inspeção do app com a conta demo (lista, carrinho, histórico e preços, temas claro e escuro). Nenhum código foi alterado nesta etapa.
 - A M14 começa pela auditoria formal; as fases seguintes podem ter detalhes ajustados após os achados da M14-1, sempre com registro no arquivo da tarefa.
 - A estratégia de arquivos foi formalizada no `AGENTS.md` (DOC-3): todo novo planejamento de fase/feature vira um arquivo em `tasks/` antes da implementação.
