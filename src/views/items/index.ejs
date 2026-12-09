@@ -1,0 +1,180 @@
+<%- include('../partials/head', { title: 'Lista de compras' }) %>
+<%- include('../partials/nav') %>
+
+<main class="container" id="conteudo">
+  <%- include('../partials/flash') %>
+
+  <section class="list-head">
+    <div>
+      <p class="eyebrow">Sua família</p>
+      <h1>Lista de compras</h1>
+      <p class="muted small">
+        <%= pendingCount %> item(ns) pendente(s)
+        <% if (filters.active) { %>
+        · <%= visibleCount %> exibido(s) com os filtros
+        <% } %>
+      </p>
+    </div>
+    <div class="list-head-actions">
+      <% if (locals.openPurchase) { %>
+      <a class="button" href="/carrinho">Retomar carrinho</a>
+      <% } else { %>
+      <a class="button" href="/carrinho">Iniciar carrinho</a>
+      <% } %>
+      <a class="button button-secondary" href="/categorias">Categorias</a>
+    </div>
+  </section>
+
+  <% if (locals.openPurchase) { %>
+  <section class="card purchase-banner">
+    <div>
+      <p class="eyebrow">Carrinho em andamento</p>
+      <h2><%= openPurchase.storeName %></h2>
+      <p class="muted small">
+        Iniciado em <%= openPurchase.startedAtText %> ·
+        <%= openPurchase.summary.boughtCount %>/<%= openPurchase.summary.totalItems %>
+        no carrinho
+      </p>
+    </div>
+    <a class="button button-secondary" href="/carrinho">Abrir carrinho</a>
+  </section>
+  <% } %>
+
+  <details
+    class="add-item"
+    <%= locals.openForm || (groups.length === 0 && !filters.active) ? 'open' : '' %>
+  >
+    <summary class="add-item-summary">
+      <span class="add-item-icon" aria-hidden="true">+</span>
+      <span class="add-item-text">
+        <strong>Adicionar item</strong>
+        <small>Nome, quantidade e prioridade</small>
+      </span>
+      <span class="add-item-chevron" aria-hidden="true"></span>
+    </summary>
+
+    <div class="add-item-body">
+      <% if (locals.errors && errors.form) { %>
+      <p class="alert alert-error"><%= errors.form %></p>
+      <% } %>
+
+      <form method="post" action="/itens" class="form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <%- include('../partials/item-fields', {
+          values,
+          categories,
+          units,
+          priorities,
+          errors,
+          stores,
+          productSuggestions,
+          showPrice: true
+        }) %>
+        <button class="button" type="submit">Adicionar à lista</button>
+      </form>
+    </div>
+  </details>
+
+  <form method="get" action="/" class="card filters" aria-label="Filtrar lista">
+    <div class="filters-head">
+      <div>
+        <p class="eyebrow">Filtros</p>
+        <h2>Refinar lista</h2>
+      </div>
+      <% if (filters.active) { %>
+      <a class="link-muted" href="/">Limpar filtros</a>
+      <% } %>
+    </div>
+
+    <div class="filter-row">
+      <div class="field">
+        <label for="filter-category">Categoria</label>
+        <div class="select-wrap">
+          <select id="filter-category" name="category">
+            <option value="">Todas</option>
+            <% categories.forEach((category) => { %>
+            <option
+              value="<%= category.id %>"
+              <%= filters.categoryId === category.id ? 'selected' : '' %>
+            >
+              <%= category.name %>
+            </option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="filter-priority">Prioridade</label>
+        <div class="select-wrap">
+          <select id="filter-priority" name="priority">
+            <option value="">Todas</option>
+            <% priorities.forEach((priority) => { %>
+            <option
+              value="<%= priority.value %>"
+              <%= String(filters.priority) === String(priority.value) ? 'selected' : '' %>
+            >
+              <%= priority.label %>
+            </option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="filter-author">Autor</label>
+        <div class="select-wrap">
+          <select id="filter-author" name="author">
+            <option value="">Todos</option>
+            <% authors.forEach((author) => { %>
+            <option
+              value="<%= author.id %>"
+              <%= filters.authorId === author.id ? 'selected' : '' %>
+            >
+              <%= author.name %>
+            </option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button class="button" type="submit">Filtrar</button>
+      <% if (filters.active) { %>
+      <span class="muted small"><%= visibleCount %> item(ns) com os filtros</span>
+      <% } %>
+    </div>
+  </form>
+
+  <% if (groups.length === 0) { %>
+  <section class="card empty-state">
+    <% if (filters.active) { %>
+    <h2>Nenhum item com esses filtros</h2>
+    <p class="muted">Tente outra combinação ou <a href="/">limpe os filtros</a>.</p>
+    <% } else { %>
+    <h2>Sua lista está vazia</h2>
+    <p class="muted">
+      Use o formulário acima para adicionar o primeiro item da família.
+    </p>
+    <% } %>
+  </section>
+  <% } else { %>
+  <% groups.forEach((group) => { %>
+  <section class="card item-group">
+    <div class="group-head">
+      <h2><%= group.name %></h2>
+      <span class="count-badge"><%= group.items.length %></span>
+    </div>
+
+    <ul class="item-list">
+      <% group.items.forEach((item) => { %>
+      <%- include('../partials/item-card', { item }) %>
+      <% }) %>
+    </ul>
+  </section>
+  <% }) %>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

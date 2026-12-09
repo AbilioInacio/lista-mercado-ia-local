@@ -1,0 +1,168 @@
+<%- include('../partials/head', { title: 'Comparar preços' }) %>
+<%- include('../partials/nav') %>
+
+<%
+  const cards = [
+    { key: 'A', label: 'Produto A', offer: offerA },
+    { key: 'B', label: 'Produto B', offer: offerB }
+  ]
+%>
+
+<main class="container" id="conteudo">
+  <%- include('../partials/flash') %>
+
+  <section class="list-head">
+    <div>
+      <p class="eyebrow">Calculadora</p>
+      <h1>Comparar preços</h1>
+      <p class="muted small">
+        Duas ofertas, cálculo na hora. Preencha preço, medida por unidade e,
+        se quiser, quantos pacotes/rolos vêm. Nada é salvo.
+      </p>
+    </div>
+    <div class="list-head-actions">
+      <% if (item) { %>
+      <a class="button button-secondary" href="/itens/<%= item.id %>/precos">
+        Ver preços de <%= item.name %>
+      </a>
+      <% } else { %>
+      <a class="button button-secondary" href="/">Voltar para a lista</a>
+      <% } %>
+    </div>
+  </section>
+
+  <% if (item && summary) { %>
+  <section class="card comparison-history" aria-label="Histórico do item">
+    <div class="group-head">
+      <h2>Histórico de <%= item.name %></h2>
+      <span class="count-badge"><%= summary.storeCount %> loja(s)</span>
+    </div>
+
+    <dl class="summary-grid">
+      <div class="summary-stat">
+        <dt>Último pago</dt>
+        <dd><%= summary.lastPaidText ? 'R$ ' + summary.lastPaidText : '—' %></dd>
+      </div>
+      <div class="summary-stat">
+        <dt>Menor pago</dt>
+        <dd><%= summary.lowestPaidText ? 'R$ ' + summary.lowestPaidText : '—' %></dd>
+      </div>
+      <div class="summary-stat summary-total">
+        <dt>Melhor loja</dt>
+        <dd><%= summary.bestStoreName || '—' %></dd>
+      </div>
+    </dl>
+
+    <% if (storePrices.length > 0) { %>
+    <ul class="compare-store-list">
+      <% storePrices.forEach((store) => { %>
+      <li class="compare-store-row">
+        <span><%= store.storeName %></span>
+        <span class="muted small">
+          R$ <%= store.unitPriceText %>/<%= item.unit %> · <%= store.finishedAtText %>
+        </span>
+      </li>
+      <% }) %>
+    </ul>
+    <% } else { %>
+    <p class="muted small">Ainda não há preços pagos em compras finalizadas para este item.</p>
+    <% } %>
+  </section>
+  <% } %>
+
+  <section class="card calculator" data-calculator aria-label="Calculadora de comparação">
+    <noscript>
+      <p class="alert alert-warning">Ative o JavaScript para calcular a comparação.</p>
+    </noscript>
+
+    <div class="calculator-offers">
+      <% cards.forEach((card) => { const key = card.key.toLowerCase() %>
+      <fieldset class="calculator-offer" data-offer="<%= card.key %>">
+        <legend>
+          <span><%= card.label %></span>
+          <span class="cheapest-badge" data-cheapest-badge hidden>Mais barato</span>
+        </legend>
+
+        <div class="field">
+          <label for="offer-<%= key %>-price">Preço (R$)</label>
+          <input
+            id="offer-<%= key %>-price"
+            data-offer-price
+            type="text"
+            inputmode="decimal"
+            maxlength="9"
+            placeholder="0,00"
+            value="<%= card.offer.price %>"
+          />
+        </div>
+
+        <div class="field">
+          <label for="offer-<%= key %>-measure">Medida por unidade</label>
+          <input
+            id="offer-<%= key %>-measure"
+            data-offer-measure
+            type="text"
+            inputmode="decimal"
+            maxlength="9"
+            placeholder="Ex.: 30"
+            value="<%= card.offer.measure %>"
+          />
+        </div>
+
+        <div class="field">
+          <label for="offer-<%= key %>-unit">Unidade</label>
+          <div class="select-wrap">
+            <select id="offer-<%= key %>-unit" data-offer-unit>
+              <% units.forEach((unit) => { %>
+              <option value="<%= unit.value %>" <%= card.offer.unit === unit.value ? 'selected' : '' %>>
+                <%= unit.label %>
+              </option>
+              <% }) %>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="offer-<%= key %>-count">Quantos (pacotes/rolos)</label>
+          <input
+            id="offer-<%= key %>-count"
+            data-offer-count
+            type="text"
+            inputmode="numeric"
+            maxlength="5"
+            placeholder="1"
+            value="<%= card.offer.count %>"
+          />
+        </div>
+
+        <p class="offer-total" data-offer-total></p>
+        <p class="offer-normalized" data-offer-result></p>
+      </fieldset>
+      <% }) %>
+    </div>
+
+    <div
+      class="calculator-result"
+      data-calculator-result
+      data-state="incomplete"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <p class="calculator-summary" data-result-summary>
+        Preencha preço, medida e unidade nos dois lados para comparar.
+      </p>
+      <p class="muted small" data-result-normalized></p>
+      <p class="muted small" data-result-difference></p>
+      <p class="calculator-economy" data-result-economy></p>
+    </div>
+
+    <p class="muted small">
+      Use a mesma base nos dois lados: massa (kg/g), volume (L/ml), comprimento
+      (m/cm) ou contagem (un/pct). “Quantos” é opcional e multiplica a medida
+      (ex.: 12 rolos × 30 m = 360 m).
+    </p>
+  </section>
+</main>
+
+<script src="/js/calculator.js?v=20261206-6" defer></script>
+<%- include('../partials/footer') %>

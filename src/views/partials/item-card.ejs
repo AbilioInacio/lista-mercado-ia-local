@@ -1,0 +1,42 @@
+<li class="item">
+  <div class="item-main">
+    <p class="item-name"><%= item.name %></p>
+    <p class="item-meta">
+      <span class="priority-badge priority-<%= item.priority %>"><%= item.priorityLabel %></span>
+      <% if (item.brand) { %>
+      <span class="brand-text"><%= item.brand %></span>
+      <% } %>
+      <% if (item.isPackage && item.packageText) { %>
+      <span><%= item.quantityText %> × <%= item.packageText %></span>
+      <% } else { %>
+      <span><%= item.quantityText %> <%= item.unit %></span>
+      <% } %>
+      <% if (item.authorName) { %>
+      <span>por <%= item.authorName %></span>
+      <% } %>
+    </p>
+    <% if (item.notes) { %>
+    <p class="item-notes"><%= item.notes %></p>
+    <% } %>
+  </div>
+
+  <div class="item-actions">
+    <a class="link-muted" href="/itens/<%= item.id %>/precos" aria-label="Ver preços de <%= item.name %>">Preços</a>
+    <a class="link-muted" href="/itens/<%= item.id %>/editar" aria-label="Editar <%= item.name %>">Editar</a>
+    <form
+      method="post"
+      action="/itens/<%= item.id %>/remover"
+      class="inline-form"
+      data-confirm="Remover este item da lista?"
+    >
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button
+        type="submit"
+        class="link-button link-danger"
+        aria-label="Remover <%= item.name %> da lista"
+      >
+        Remover
+      </button>
+    </form>
+  </div>
+</li>
