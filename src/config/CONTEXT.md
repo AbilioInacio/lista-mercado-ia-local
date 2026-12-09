@@ -39,4 +39,4 @@ Leitura e validação de variáveis de ambiente. `env.js` é o único ponto do a
 
 - `.env` nunca é commitado; manter `.env.example` sincronizado.
 - `SESSION_SECRET` fraco derruba a segurança da sessão.
-- No Docker, `DATABASE_URL` é sobrescrita pelo compose para `db:5432` (host usa `localhost:5434`).
+- No Docker, `DATABASE_URL` é sobrescrita pelo compose para `db:5432` (host usa `localhost:5435`).

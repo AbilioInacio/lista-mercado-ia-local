@@ -214,10 +214,11 @@ Mobile-first: cards, botões grandes, prioridade por cor, feedback via flash.
 cp .env.example .env
 
 docker compose up --build -d
-curl http://localhost:3001/health
+curl http://localhost:3002/health
 ```
 
-- App: http://localhost:3001
-- Postgres: `localhost:5434` (`app` / `app`, banco `mercado`)
+- App: http://localhost:3002
+- Postgres: `localhost:5435` (`app` / `app`, banco `mercado`)
 - Migrations rodam no boot quando `RUN_MIGRATIONS=true`.
-- Portas do host foram escolhidas por conflito local: app `3001` (3000 ocupada) e banco `5434` (5433 ocupada).
+- Portas do host: app `3002` (3000 e 3001 ocupadas) e banco `5435` (5433 e 5434 ocupadas), para rodar ao lado do projeto original.
+- Projeto Compose `lista-mercado-ia-local`; containers `lista-mercado-ia-local`/`lista-mercado-ia-local-db`; volume `lista-mercado-ia-local_pgdata`.

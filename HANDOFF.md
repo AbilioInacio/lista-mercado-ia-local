@@ -8,12 +8,13 @@ App de lista de compras compartilhada por família. MVP web/PWA com Node.js + Ex
 
 ## Estado atual
 
-- **Fases concluídas:** DOC, DOC-2, M0, M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, INFRA-1 e INFRA-2.
-- **Fase atual:** **M14 (Design system 2.0 e navegação)** — plano aprovado, implementação não iniciada; a primeira subtarefa é a auditoria formal (M14-1). O MVP anterior (M0–M13) está fechado. Novas fases entram em `.devSpecs/tasks/` antes da implementação.
+- **Fases concluídas:** DOC, DOC-2, M0, M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, INFRA-1, INFRA-2 e INFRA-3.
+- **Fase atual:** **M14 (Design system 2.0 e navegação)** — retomada após a INFRA-3, implementação não iniciada; a primeira subtarefa é a auditoria formal (M14-1). O MVP anterior (M0–M13) está fechado. Novas fases entram em `.devSpecs/tasks/` antes da implementação.
 - **Planejamento (DOC-2):** `.devSpecs/` com `status.md`, `history.md` e `tasks/`; `TAREFAS.md` virou índice das novas fases.
 - **Regras de planejamento (DOC-3):** todo novo planejamento de fase/feature vira um arquivo em `.devSpecs/tasks/` antes da implementação, com `status.md` e `history.md`; formalizado no `AGENTS.md` (seção 10).
 - **Regras de documentação (DOC-4):** toda pasta versionada tem `CONTEXT.md` (exceto `.git/` e `node_modules/`); antes de alterar plano ou código o agente pergunta se pode iniciar, e após o alinhamento faz uma pergunta final sobre algo mais a informar.
-- **Ambiente:** `docker compose up -d` sobe app + Postgres. App em http://localhost:3001 e, na mesma rede Wi-Fi, por IP da máquina (ex.: http://192.168.0.70:3001); banco em `localhost:5434`. Nomes fixos: **`lista-mercado`** (app) e **`lista-mercado-db`** (banco) via `container_name`; o projeto Compose usa `name: lista-mercado` (imagem `lista-mercado-app`, rede `lista-mercado_default`, volume `lista-mercado_pgdata`).
+- **Ambiente:** `docker compose up -d` sobe app + Postgres. App em http://localhost:3002 e, na mesma rede Wi-Fi, por IP da máquina (ex.: http://192.168.0.70:3002); banco em `localhost:5435`. Nomes fixos: **`lista-mercado-ia-local`** (app) e **`lista-mercado-ia-local-db`** (banco) via `container_name`; o projeto Compose usa `name: lista-mercado-ia-local` (imagem `lista-mercado-ia-local-app`, rede `lista-mercado-ia-local_default`, volume `lista-mercado-ia-local_pgdata`).
+- **Clone `ia-local` (INFRA-3):** este repositório roda **em paralelo** ao projeto original `lista-mercado` (3001/5434), sem compartilhar containers, rede, volume ou portas. Banco novo, vazio, criado pelas migrations no boot e populado com o seed demo.
 - **Banco:** 6 migrations aplicadas; 9 tabelas + views `item_prices`/`item_price_history`. A conta/família real foi preservada e há uma família **Família Demo** criada pelo seed (2 usuários, 2 famílias, 12 itens, 3 compras).
 - **Auth:** registro/login/logout, sessão em Postgres (30 dias, `rolling`), CSRF, rate-limit, família automática e convite por código.
 - **Lista (M2):** CRUD de itens e categorias, agrupamento por categoria, prioridade, autor, filtros e confirmação de remoção.
@@ -33,7 +34,7 @@ App de lista de compras compartilhada por família. MVP web/PWA com Node.js + Ex
 - **Validação (M6-4):** alvos ≥44 px (marca, Sair, ações e “Ver preços”), teclado validado em details/radios/nav, 22 pares de contraste e Lighthouse 100 em acessibilidade.
 - **Fechamento (M6-5):** fluxo completo 29/29, screenshots em `docs/m6/` e commit local do redesign.
 - **Ajustes M7:** menu hambúrguer no mobile (links, tema e Sair), nav inline e tema no rodapé no desktop; tile novo de “Adicionar item”; filtros com selects próprios e cabeçalho.
-- **Git:** `main` sincronizada com `origin/main` no GitHub (`AbilioInacio/lista-mercado`); push do M7 feito.
+- **Git:** `main` sincronizada com `origin/main` no GitHub (`AbilioInacio/lista-mercado-ia-local`), repositório criado a partir de um clone limpo (histórico novo, sem vínculo com o projeto original).
 - **Acesso na LAN (M6-7):** o app abre por IP na rede com CSS e JS. A CSP do Helmet mantém `upgrade-insecure-requests` **só em produção**; em dev ele é removido para o navegador não tentar `https://` nos estáticos.
 - **Carrinho rápido (M10):** filtros retráteis, bloco “Adicionar produto” com o mesmo formulário da lista, atalho “Só adicionar”, ✓ de um toque, chips de quantidade/preço que abrem o campo, setinhas de quantidade por unidade, unidade editável por item da compra (migration 004) e diálogo “Salvar e sair / Sair sem salvar / Cancelar”.
 - **Carrinho (M8):** `/carrinho` é o modo mercado da compra aberta, com lista compacta em `<details>`, filtros (busca, categoria, prioridade, autor e situação), último preço, preço unitário, total da linha e total previsto. Loja padrão “Mercado”, salvamento em lote, finalizar/cancelar e JS progressivo para totais ao vivo. `/compras/nova` e `/compras/:id` redirecionam para `/carrinho`; o histórico mostra total e unitário.
@@ -81,6 +82,7 @@ Plano aprovado em 2026-12-09 a partir de inspeção real da lista, do carrinho, 
 20. M13: `listProductVariants` com filtros SQL, normalização/ordenação/agrupamento por base, melhor oferta por seção, seção comparativa com filtros na página de preços e CSS responsivo.
 21. INFRA-1: `container_name` `lista-mercado`/`lista-mercado-db` no compose, containers recriados sem perder dados e limpeza restrita aos órfãos do projeto (volume anônimo + cache de build).
 22. INFRA-2: `name: lista-mercado` no Compose, volume do banco migrado por cópia para `lista-mercado_pgdata` e remoção do volume, imagem e rede antigos; docs reescritas sem o nome derivado da pasta.
+23. INFRA-3: identidade `lista-mercado-ia-local` para projeto, containers, imagem, rede e volume; portas 3002/5435; banco novo com migrations + seed demo; clone roda em paralelo ao projeto original.
 
 ## Validações do DOC-2 (2026-12-06)
 
@@ -122,7 +124,7 @@ Plano aprovado em 2026-12-09 a partir de inspeção real da lista, do carrinho, 
 | Quantidade         | `numeric(10,3)`; aplicação trata como string decimal (vírgula na tela) |
 | Permissões         | Todos os membros editam tudo; autor original nunca muda             |
 | Layout EJS         | Composição por `partials/head` + `nav` + `footer`, sem biblioteca   |
-| Portas do host     | App `3001` (3000 ocupada), Postgres `5434` (5433 ocupada)           |
+| Portas do host     | App `3002` (3000 e 3001 ocupadas), Postgres `5435` (5433 e 5434 ocupadas) |
 | Migrations no boot | Sim em dev (`RUN_MIGRATIONS=true`), configurável                    |
 | Commits            | Só com autorização explícita; mostrar `git status`, `git diff --staged` e a mensagem proposta antes |
 
@@ -422,21 +424,21 @@ O redesign/UX 2.0 está planejado em **M14–M17**. A tarefa atual é a **M14 (D
 
 ```bash
 docker compose up --build -d
-curl http://localhost:3001/health
+curl http://localhost:3002/health
 ```
 
-- App: http://localhost:3001 — container **`lista-mercado`**
-- Pelo celular (mesma rede Wi-Fi): `http://<IP-da-máquina>:3001` — ex.: http://192.168.0.70:3001. O PWA/offline só instala em contexto seguro (localhost ou HTTPS).
-- Banco no host: `localhost:5434` (`app` / `app`, banco `mercado`) — container **`lista-mercado-db`**
-- Logs: `docker compose logs -f app` (ou `docker logs -f lista-mercado`)
+- App: http://localhost:3002 — container **`lista-mercado-ia-local`**
+- Pelo celular (mesma rede Wi-Fi): `http://<IP-da-máquina>:3002` — ex.: http://192.168.0.70:3002. O PWA/offline só instala em contexto seguro (localhost ou HTTPS).
+- Banco no host: `localhost:5435` (`app` / `app`, banco `mercado`) — container **`lista-mercado-ia-local-db`**
+- Logs: `docker compose logs -f app` (ou `docker logs -f lista-mercado-ia-local`)
 - Migrations manualmente: `docker compose exec app npm run db:migrate`
 - Seed de demonstração: `docker compose exec app npm run db:seed:demo` (recriar com `-- --reset`); login `demo@lista.local` / `demo1234`
 - Testes: `docker compose exec app npm test` (ou `npm test` fora do Docker)
-- Psql direto: `docker exec -it lista-mercado-db psql -U app -d mercado`
+- Psql direto: `docker exec -it lista-mercado-ia-local-db psql -U app -d mercado`
 - Limpar a demo: executar o seed com `--reset` ou remover a família `Família Demo` (cascata) e o usuário `demo@lista.local`
 - Após mudar dependências: `docker compose up --build -d -V` (renova o volume anônimo de `node_modules`)
 - Após editar `src/app.js`, reiniciar: `docker compose restart app` (o `node --watch` não recarrega de forma confiável no Docker/Windows)
-- Os nomes dos containers vêm de `container_name` (`lista-mercado`/`lista-mercado-db`) e o projeto Compose usa `name: lista-mercado` (imagem `lista-mercado-app`, rede `lista-mercado_default`, volume `lista-mercado_pgdata`).
+- Os nomes dos containers vêm de `container_name` (`lista-mercado-ia-local`/`lista-mercado-ia-local-db`) e o projeto Compose usa `name: lista-mercado-ia-local` (imagem `lista-mercado-ia-local-app`, rede `lista-mercado-ia-local_default`, volume `lista-mercado-ia-local_pgdata`).
 
 ## Arquivos-chave
 

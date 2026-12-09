@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo é o mapa geral: estrutura, camadas e onde cada assunto mora.
+App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo é o mapa geral: estrutura, camadas e onde cada assunto mora. Este repositório é o clone `lista-mercado-ia-local`, que roda em paralelo ao projeto original (`lista-mercado`).
 
 ## Documentos de governança
 
@@ -29,7 +29,7 @@ App de lista de compras compartilhada por família (MVP web/PWA). Este arquivo �
 │   ├── history.md        # histórico append-only
 │   └── tasks/            # detalhe de cada fase (M8, M9...) + CONTEXT.md
 ├── docs/                 # decisões, ADRs e registro visual do M6
-├── docker-compose.yml    # app + Postgres 16 (host: app 3001, db 5434; containers `lista-mercado`/`lista-mercado-db`)
+├── docker-compose.yml    # app + Postgres 16 (host: app 3002, db 5435; containers `lista-mercado-ia-local`/`lista-mercado-ia-local-db`)
 ├── Dockerfile            # node:22-alpine, non-root
 ├── .env.example          # variáveis de ambiente documentadas
 ├── .gitattributes        # normalização de fim de linha (LF)
@@ -79,12 +79,13 @@ route (HTTP) → service (regra) → model (entidade + validação) → reposito
 
 | Serviço | Endereço | Container |
 | --- | --- | --- |
-| App | http://localhost:3001 | `lista-mercado` |
-| Health | http://localhost:3001/health | `lista-mercado` |
-| Postgres (host) | localhost:5434 (`app`/`app`, banco `mercado`) | `lista-mercado-db` |
+| App | http://localhost:3002 | `lista-mercado-ia-local` |
+| Health | http://localhost:3002/health | `lista-mercado-ia-local` |
+| Postgres (host) | localhost:5435 (`app`/`app`, banco `mercado`) | `lista-mercado-ia-local-db` |
 
-- Os nomes fixos vêm de `container_name` no `docker-compose.yml` e do `name: lista-mercado`; imagem, rede e volume também usam o prefixo `lista-mercado*` (`lista-mercado-app`, `lista-mercado_default`, `lista-mercado_pgdata`).
-- `docker compose ps` lista `lista-mercado` e `lista-mercado-db`; comandos por serviço (`docker compose exec app …`) seguem iguais.
+- Os nomes fixos vêm de `container_name` no `docker-compose.yml` e do `name: lista-mercado-ia-local`; imagem, rede e volume também usam o prefixo `lista-mercado-ia-local*` (`lista-mercado-ia-local-app`, `lista-mercado-ia-local_default`, `lista-mercado-ia-local_pgdata`).
+- `docker compose ps` lista `lista-mercado-ia-local` e `lista-mercado-ia-local-db`; comandos por serviço (`docker compose exec app …`) seguem iguais.
+- Este clone roda **em paralelo** ao projeto original (`lista-mercado`, portas 3001/5434), sem compartilhar containers, rede ou volume.
 
 ## Convenções rápidas
 

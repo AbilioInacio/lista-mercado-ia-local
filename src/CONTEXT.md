@@ -8,7 +8,7 @@ Código da aplicação Express + EJS. Aqui vive o monólito renderizado no servi
 
 | Caminho | Papel |
 | --- | --- |
-| `app.js` | Cria o Express, registra `helmet`, parser, estáticos, `/health` antes da sessão, sessão, auth, flash, locals, CSRF, rotas e erro. A CSP desliga `upgrade-insecure-requests` em desenvolvimento para permitir acesso por IP na LAN (`http://192.168.x.x:3001`); em produção o directive é mantido |
+| `app.js` | Cria o Express, registra `helmet`, parser, estáticos, `/health` antes da sessão, sessão, auth, flash, locals, CSRF, rotas e erro. A CSP desliga `upgrade-insecure-requests` em desenvolvimento para permitir acesso por IP na LAN (`http://192.168.x.x:3002`); em produção o directive é mantido |
 | `server.js` | Bootstrap: valida conexão, roda migrations se `RUN_MIGRATIONS=true`, sobe o servidor e trata SIGINT/SIGTERM |
 | `config/` | `env.js`: leitura e validação de variáveis de ambiente |
 | `db/` | Pool Postgres, runner de migrations, schema e seed de categorias |

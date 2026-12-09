@@ -88,11 +88,11 @@ route (HTTP) → service (regra de negócio) → model (entidade + validação) 
 | Subir app + banco | `docker compose up --build -d` |
 | Ver logs do app | `docker compose logs -f app` |
 | Rodar migrations | `docker compose exec app npm run db:migrate` |
-| Rodar local (fora do Docker) | `npm install && npm run dev` (exige `.env` e Postgres em `localhost:5434`) |
-| Checar saúde | `curl http://localhost:3001/health` |
+| Rodar local (fora do Docker) | `npm install && npm run dev` (exige `.env` e Postgres em `localhost:5435`) |
+| Checar saúde | `curl http://localhost:3002/health` |
 | Derrubar | `docker compose down` (dados persistem no volume `pgdata`) |
 
-Portas: app em **3001** no host (3000 já ocupada), Postgres em **5434** no host. Dentro da rede Docker o app fala com `db:5432`.
+Portas: app em **3002** no host (3000 e 3001 ocupadas), Postgres em **5435** no host (5433 e 5434 ocupadas). Dentro da rede Docker o app fala com `db:5432`. Projeto Compose `lista-mercado-ia-local`, containers `lista-mercado-ia-local`/`lista-mercado-ia-local-db` e volume `lista-mercado-ia-local_pgdata`.
 
 ## 9. Git
 

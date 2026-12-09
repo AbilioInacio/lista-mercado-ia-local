@@ -21,6 +21,23 @@
 
 ---
 
+## 2026-12-09 — INFRA-3 — Identidade `lista-mercado-ia-local` para rodar em paralelo
+
+- **Tipo:** chore
+- **O que mudou:**
+  - `docker-compose.yml`: `name: lista-mercado-ia-local`, containers `lista-mercado-ia-local`/`lista-mercado-ia-local-db`, volume `lista-mercado-ia-local_pgdata` e portas 3002/5435 (imagem `lista-mercado-ia-local-app` e rede `lista-mercado-ia-local_default` derivadas);
+  - `.env.example`: `APP_PORT=3002`, `APP_URL` e `DATABASE_URL` em `localhost:5435`;
+  - `AGENTS.md` (§8), `CONTEXT.md`, `PLANO.md`, `HANDOFF.md` e `TAREFAS.md` com nomes e portas novos;
+  - banco novo criado pelas migrations no boot e populado com `db:seed:demo`;
+  - `status.md` e `tasks/CONTEXT.md` com a tarefa INFRA-3.
+- **Por quê:** o clone precisa rodar ao lado do projeto original (`lista-mercado`, 3001/5434) sem compartilhar container, rede, volume ou porta.
+- **Arquivos principais:** `docker-compose.yml`, `.env.example`, `AGENTS.md`, `CONTEXT.md`, `PLANO.md`, `HANDOFF.md`, `TAREFAS.md`, `.devSpecs/status.md`, `.devSpecs/tasks/CONTEXT.md`, `.devSpecs/tasks/INFRA-3-identidade-ia-local.md`.
+- **Validação:** `docker compose config` válido; `docker compose ps` com projeto `lista-mercado-ia-local` e banco healthy; 6 migrations aplicadas; `/health` 200 com `db:ok`; `GET /login` 200; seed demo criado; `npm test` 43/43. Projeto original segue rodando em 3001/5434 com o volume `lista-mercado_pgdata` intacto.
+- **Problemas e solução:** o clone não tinha `.env` (não versionado); criado a partir do `.env.example`. `package.json`/`package-lock.json` mantiveram `"name": "lista-mercado"` por decisão de escopo. Registro histórico (entradas antigas, INFRA-1/INFRA-2 e M0-1) foi preservado.
+- **Commit:** `chore: renomeia o projeto para lista-mercado-ia-local (INFRA-3)`
+
+---
+
 ## 2026-12-09 — GOV-1 — Commits passam a exigir autorização
 
 - **Tipo:** docs

@@ -59,6 +59,7 @@ O detalhe de cada tarefa fica em `.devSpecs/tasks/` e o progresso ao vivo em `.d
 | M17 | [Conta, família, estados e validação](.devSpecs/tasks/M17-conta-estados-e-validacao.md) | ⬜ Pendente |
 | INFRA-1 | [Nome dos containers](.devSpecs/tasks/INFRA-1-nome-dos-containers.md) | ✅ Concluído |
 | INFRA-2 | [Zerar vestígios do prefixo antigo](.devSpecs/tasks/INFRA-2-vestigios-do-nome.md) | ✅ Concluído |
+| INFRA-3 | [Identidade `ia-local` para rodar em paralelo](.devSpecs/tasks/INFRA-3-identidade-ia-local.md) | ✅ Concluído |
 
 ## Detalhamento
 

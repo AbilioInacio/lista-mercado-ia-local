@@ -21,6 +21,7 @@ Guardar **um arquivo por fase/feature** com o planejamento detalhado e o log de 
 | `M17-conta-estados-e-validacao.md` | Categorias/família sob demanda, auth, glossário, estados e validação final |
 | `INFRA-1-nome-dos-containers.md` | `container_name` `lista-mercado`/`lista-mercado-db` e limpeza restrita ao projeto |
 | `INFRA-2-vestigios-do-nome.md` | `name: lista-mercado`, migração do volume por cópia e remoção dos objetos antigos |
+| `INFRA-3-identidade-ia-local.md` | Prefixo `lista-mercado-ia-local`, portas 3002/5435 e banco novo com seed demo |
 
 ## Convenções
 
