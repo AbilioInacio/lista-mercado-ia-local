@@ -16,8 +16,24 @@
 - **Arquivos principais:**
 - **Validação:**
 - **Problemas e solução:**
+- **Modelo:** (opcional, quando o usuário pedir)
 - **Commit:**
 ```
+
+---
+
+## 2026-12-09 — GOV-3 — Modelo documentado por entrega, sob confirmação
+
+- **Tipo:** docs
+- **O que mudou:**
+  - `AGENTS.md` (§9) passou a exigir que, ao propor **qualquer** commit, o agente **informe o modelo que está executando a sessão** e pergunte se o usuário quer documentá-lo;
+  - a autorização vale para **dois registros**: a linha `- **Modelo:** <nome>` no `history.md` e o trailer `Modelo: <nome>` no fim da mensagem do commit; nenhum dos dois entra sem a confirmação;
+  - o template do `history.md` ganhou a linha `Modelo` (§3.5 também atualizado) e o `HANDOFF.md` registra a decisão.
+- **Por quê:** solicitação do usuário em 2026-12-09 para rastrear qual modelo executou cada entrega, com o próprio modelo se identificando e o usuário confirmando antes do commit.
+- **Arquivos principais:** `AGENTS.md`, `HANDOFF.md`, `.devSpecs/history.md`.
+- **Validação:** regra revisada no texto; nenhum código de aplicação alterado.
+- **Problemas e solução:** sem registro retroativo dos commits anteriores, porque o `history.md` é append-only.
+- **Commit:** `docs: pergunta o modelo a cada entrega`
 
 ---
 

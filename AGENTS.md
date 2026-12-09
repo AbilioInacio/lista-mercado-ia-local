@@ -30,7 +30,7 @@
 3.2 Se a estrutura de pastas mudar, atualizar também o `CONTEXT.md` da raiz.
 3.3 Atualizar o arquivo da tarefa em `.devSpecs/tasks/`: checklist, log de progresso e status.
 3.4 Atualizar `.devSpecs/status.md`: tarefa atual, progresso, bloqueios e próximo passo.
-3.5 Atualizar `.devSpecs/history.md`: nova entrada append-only com o que mudou, por quê, validação e problemas/solução.
+3.5 Atualizar `.devSpecs/history.md`: nova entrada append-only com o que mudou, por quê, validação, problemas/solução e, se o usuário autorizar, o modelo usado na tarefa.
 3.6 Atualizar `TAREFAS.md`: descrição da etapa e status.
 3.7 Atualizar `HANDOFF.md`: o que foi feito, decisões, pendências e próximo passo.
 3.8 Granularidade do `CONTEXT.md`: **toda** pasta do projeto (exceto `.git/` e `node_modules/`) tem o seu, inclusive subpastas como `src/views/items/` e `src/public/css/`. Toda pasta nova nasce com o arquivo; não existe exceção de "pasta-folha".
@@ -105,6 +105,7 @@ Portas: app em **3002** no host (3000 e 3001 ocupadas), Postgres em **5435** no 
 - **Nenhum commit sem autorização:** antes de commitar, executar `git status` e `git diff --staged`, apresentar os dois e a mensagem proposta ao usuário, e aguardar uma resposta explícita de autorização.
 - **Commit e push nunca são autorizados juntos:** a autorização do commit **não** vale para o push. Mesmo que o usuário peça "commit e push", executar **apenas o commit**.
 - **Push exige segunda confirmação:** depois do commit criado, apresentar `git log -1` e `git status -sb` e aguardar uma **nova autorização explícita**, só para o push.
+- **Modelo nas entregas:** ao propor **qualquer** commit, o agente informa **o modelo que está executando a sessão** (nome exato reportado pelo ambiente) e pergunta se o usuário quer documentá-lo naquela entrega. Mostrar o nome **antes** do commit e registrar apenas depois da autorização, em **dois lugares**: a linha `- **Modelo:** <nome>` no `history.md` e o trailer `Modelo: <nome>` no fim da mensagem do commit. Se o ambiente não informar o modelo, dizer isso explicitamente, sem supor. Quando o modelo mudar em relação ao último registro, anotar a troca no arquivo da tarefa e no `history.md`.
 - **Nunca** `force-push` na `main`.
 
 ## 10. Estratégia de arquivos e planejamento

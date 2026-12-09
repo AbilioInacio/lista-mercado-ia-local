@@ -127,6 +127,7 @@ Plano aprovado em 2026-12-09 a partir de inspeção real da lista, do carrinho, 
 | Portas do host     | App `3002` (3000 e 3001 ocupadas), Postgres `5435` (5433 e 5434 ocupadas) |
 | Migrations no boot | Sim em dev (`RUN_MIGRATIONS=true`), configurável                    |
 | Commits e push     | Autorizações **separadas**: commit só após mostrar `git status`/`git diff --staged` e a mensagem; push só após uma segunda confirmação, depois do commit |
+| Modelo por entrega | O agente informa o próprio modelo e pergunta, antes do commit, se deve documentá-lo; se sim, registro no `history.md` **e** trailer `Modelo:` na mensagem |
 
 ## Validações do M3
 
