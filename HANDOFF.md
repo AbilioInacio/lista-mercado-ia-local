@@ -126,7 +126,7 @@ Plano aprovado em 2026-12-09 a partir de inspeção real da lista, do carrinho, 
 | Layout EJS         | Composição por `partials/head` + `nav` + `footer`, sem biblioteca   |
 | Portas do host     | App `3002` (3000 e 3001 ocupadas), Postgres `5435` (5433 e 5434 ocupadas) |
 | Migrations no boot | Sim em dev (`RUN_MIGRATIONS=true`), configurável                    |
-| Commits            | Só com autorização explícita; mostrar `git status`, `git diff --staged` e a mensagem proposta antes |
+| Commits e push     | Autorizações **separadas**: commit só após mostrar `git status`/`git diff --staged` e a mensagem; push só após uma segunda confirmação, depois do commit |
 
 ## Validações do M3
 

@@ -21,6 +21,21 @@
 
 ---
 
+## 2026-12-09 — GOV-2 — Commit e push com autorizações separadas
+
+- **Tipo:** docs
+- **O que mudou:**
+  - `AGENTS.md` (seção 9) passou a exigir **duas autorizações**: uma para o commit e outra, depois do commit criado, para o push;
+  - mesmo quando o usuário pedir "commit e push" juntos, o agente executa **apenas o commit** e aguarda a nova confirmação para o push;
+  - `HANDOFF.md` registra a decisão na tabela.
+- **Por quê:** solicitação do usuário em 2026-12-09 para nunca tratar commit e push como uma autorização só.
+- **Arquivos principais:** `AGENTS.md`, `HANDOFF.md`, `.devSpecs/history.md`.
+- **Validação:** regra revisada no texto; nenhum código de aplicação alterado.
+- **Problemas e solução:** nenhum.
+- **Commit:** `docs: separa autorização de commit e de push`
+
+---
+
 ## 2026-12-09 — INFRA-3 — Identidade `lista-mercado-ia-local` para rodar em paralelo
 
 - **Tipo:** chore

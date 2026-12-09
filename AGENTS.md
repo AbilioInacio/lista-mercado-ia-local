@@ -103,7 +103,9 @@ Portas: app em **3002** no host (3000 e 3001 ocupadas), Postgres em **5435** no 
 - **Ao concluir cada bloco de tarefas (M0, M1, M2...), propor um commit** com a mensagem `feat:`/`chore:` correspondente à fase; o commit só é criado depois que o usuário autorizar.
 - Nunca commitar `.env`, `node_modules/` ou dumps de banco.
 - **Nenhum commit sem autorização:** antes de commitar, executar `git status` e `git diff --staged`, apresentar os dois e a mensagem proposta ao usuário, e aguardar uma resposta explícita de autorização.
-- Push só quando o usuário pedir; **nunca** `force-push` na `main`.
+- **Commit e push nunca são autorizados juntos:** a autorização do commit **não** vale para o push. Mesmo que o usuário peça "commit e push", executar **apenas o commit**.
+- **Push exige segunda confirmação:** depois do commit criado, apresentar `git log -1` e `git status -sb` e aguardar uma **nova autorização explícita**, só para o push.
+- **Nunca** `force-push` na `main`.
 
 ## 10. Estratégia de arquivos e planejamento
 
